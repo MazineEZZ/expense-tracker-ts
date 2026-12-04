@@ -27,11 +27,10 @@ A user is able to enter the following properties to the dialog:
 
 The list box will be reserved to listing expenses based on sorting options, like:
 
-- High to Low.
-- Low to High.
-- Newest to Oldest.
-- Oldest to Newest.
-- Category (A to Z).
+- High to Low. HL
+- Low to High. LH
+- Newest to Oldest. NO
+- Oldest to Newest. ON
 
 # Phases:
 
