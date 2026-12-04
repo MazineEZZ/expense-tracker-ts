@@ -1,0 +1,24 @@
+function createDOMElement<K extends keyof HTMLElementTagNameMap>({
+  kind,
+  classes = [],
+  type = "",
+  text = "",
+  id = "",
+}: {
+  kind: K;
+  classes?: string[];
+  type?: string;
+  text?: string;
+  id?: string;
+}): HTMLElement {
+  const element = document.createElement(kind);
+
+  if (type) element.setAttribute("type", type);
+  if (classes.length !== 0) element.classList.add(...classes);
+  if (text) element.textContent = text;
+  if (id) element.id = id;
+
+  return element;
+}
+
+export { createDOMElement };
