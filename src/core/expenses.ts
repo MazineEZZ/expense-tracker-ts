@@ -35,6 +35,27 @@ function editExpense(
   });
 }
 
-function sortExpenses(expenses: Expense[], option: SortOption): Expense[] {}
+function sortExpenses(expenses: Expense[], option: SortOption): Expense[] {
+  switch (option) {
+    case "highToLow":
+      return [...expenses].sort((a, b) => b.amount - a.amount);
+    case "lowToHigh":
+      return [...expenses].sort((a, b) => a.amount - b.amount);
+    case "newToOld":
+      return [...expenses].sort((a, b) => b.date.getTime() - a.date.getTime());
+    case "oldToNew":
+      return [...expenses].sort((a, b) => a.date.getTime() - b.date.getTime());
+    default:
+      const missed: never = option;
+      return missed;
+  }
+}
 
-export { getTotal, createExpense, addExpense, deleteExpense, editExpense };
+export {
+  getTotal,
+  createExpense,
+  addExpense,
+  deleteExpense,
+  editExpense,
+  sortExpenses,
+};
