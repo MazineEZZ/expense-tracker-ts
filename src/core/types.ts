@@ -1,7 +1,8 @@
 type Category = "housing" | "food" | "transport" | "health" | "personal";
 
 type Expense = {
-  id: number;
+  id: string;
+  name: string;
   amount: number;
   category: Category;
   date: Date;
