@@ -1,4 +1,11 @@
-type Category = "housing" | "food" | "transport" | "health" | "personal";
+const CATEGORIES = [
+  "housing",
+  "food",
+  "transport",
+  "health",
+  "personal",
+] as const; // To make it read-only
+type Category = (typeof CATEGORIES)[number];
 
 type Expense = {
   id: string;
@@ -10,4 +17,4 @@ type Expense = {
 
 type SortOption = "highToLow" | "lowToHigh" | "newToOld" | "oldToNew";
 
-export { type Category, type Expense, type SortOption };
+export { CATEGORIES, type Category, type Expense, type SortOption };
