@@ -1,5 +1,6 @@
 import type { Expense } from "./core/types";
 import Total from "./components/Total";
+import ExpenseList from "./components/ExpenseList";
 
 const sample: Expense[] = [
   {
@@ -29,6 +30,7 @@ export default function App() {
   return (
     <div id="app-container">
       <Total expenses={sample} />
+      <ExpenseList expenses={sample} />
     </div>
   );
 }

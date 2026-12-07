@@ -21,4 +21,11 @@ function createDOMElement<K extends keyof HTMLElementTagNameMap>({
   return element;
 }
 
-export { createDOMElement };
+function formatMoney(amount: number): string {
+  return Intl.NumberFormat("fr-MA", {
+    style: "currency",
+    currency: "MAD",
+  }).format(amount);
+}
+
+export { createDOMElement, formatMoney };
