@@ -1,6 +1,8 @@
 import type { Expense } from "./core/types";
-import Total from "./components/Total";
-import ExpenseList from "./components/ExpenseList";
+import { useState } from "react";
+import { addExpense, createExpense } from "./core/expenses";
+import Sidebar from "./components/Sidebar";
+import Content from "./components/Content";
 
 const sample: Expense[] = [
   {
@@ -27,10 +29,11 @@ const sample: Expense[] = [
 ];
 
 export default function App() {
+  const [expenses, setExpenses] = useState<Expense[]>(sample);
   return (
     <div id="app-container">
-      <Total expenses={sample} />
-      <ExpenseList expenses={sample} />
+      <Sidebar />
+      <Content expenses={expenses} />
     </div>
   );
 }
