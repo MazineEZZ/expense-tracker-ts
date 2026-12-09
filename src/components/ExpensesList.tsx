@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import type { Expense } from "../core/types";
 import { formatMoney } from "../utils/utils";
 
-export default function ExpenseList({
+export default function ExpensesList({
   expenses,
 }: {
   expenses: Expense[];
