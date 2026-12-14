@@ -7,6 +7,10 @@ const CATEGORIES = [
 ] as const; // To make it read-only
 type Category = (typeof CATEGORIES)[number];
 
+function isCategory(value: unknown): value is Category {
+  return (CATEGORIES as readonly string[]).includes(value as string);
+}
+
 type Expense = {
   id: string;
   name: string;
@@ -17,4 +21,4 @@ type Expense = {
 
 type SortOption = "highToLow" | "lowToHigh" | "newToOld" | "oldToNew";
 
-export { CATEGORIES, type Category, type Expense, type SortOption };
+export { CATEGORIES, type Category, type Expense, type SortOption, isCategory };

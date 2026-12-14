@@ -1,15 +1,17 @@
-import type { Expense } from "../core/types";
+import type { CompProps } from "./comp-types";
 import Total from "./Total";
 
-export default function ExpensesOverview({
-  expenses,
-}: {
-  expenses: Expense[];
-}) {
+export default function ExpensesOverview({ props }: { props: CompProps }) {
   return (
     <div className="overview">
-      <Total expenses={expenses} />
-      <button className="add-expense">Add Expense</button>
+      <Total expenses={props.expenses} />
+      <button
+        id="open-modal"
+        className="add-expense"
+        onClick={() => props.setIsModalOpen(true)}
+      >
+        Add Expense
+      </button>
     </div>
   );
 }

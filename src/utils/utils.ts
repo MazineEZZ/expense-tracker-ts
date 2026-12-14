@@ -28,4 +28,8 @@ function formatMoney(amount: number): string {
   }).format(amount);
 }
 
-export { createDOMElement, formatMoney };
+function capitalize(strng: string) {
+  return strng[0].toUpperCase() + strng.slice(1).toLowerCase();
+}
+
+export { createDOMElement, formatMoney, capitalize };

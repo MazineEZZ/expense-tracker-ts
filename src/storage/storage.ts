@@ -1,8 +1,4 @@
-import { CATEGORIES, type Expense, type Category } from "../core/types";
-
-function isCategory(value: unknown): value is Category {
-  return (CATEGORIES as readonly string[]).includes(value as string);
-}
+import { type Expense, isCategory } from "../core/types";
 
 function saveExpenses(expenses: Expense[]): void {
   localStorage.setItem("expenses", JSON.stringify(expenses));

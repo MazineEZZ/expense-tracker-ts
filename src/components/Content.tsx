@@ -1,12 +1,12 @@
-import type { Expense } from "../core/types";
+import { type CompProps } from "./comp-types";
 import ExpensesList from "./ExpensesList";
 import ExpensesOverview from "./ExpensesOverview";
 
-export default function Content({ expenses }: { expenses: Expense[] }) {
+export default function Content({ props }: { props: CompProps }) {
   return (
     <div className="content">
-      <ExpensesOverview expenses={expenses} />
-      <ExpensesList expenses={expenses} />
+      <ExpensesOverview props={props} />
+      <ExpensesList expenses={props.expenses} />
     </div>
   );
 }

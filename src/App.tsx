@@ -1,8 +1,10 @@
 import type { Expense } from "./core/types";
 import { useState } from "react";
-import { addExpense, createExpense } from "./core/expenses";
 import Sidebar from "./components/Sidebar";
 import Content from "./components/Content";
+import "./style.css";
+import type { CompProps } from "./components/comp-types";
+import Modal from "./components/Modal";
 
 const sample: Expense[] = [
   {
@@ -30,10 +32,25 @@ const sample: Expense[] = [
 
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>(sample);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const props: CompProps = {
+    expenses,
+    setExpenses,
+    isModalOpen,
+    setIsModalOpen,
+  };
+
   return (
     <div id="app-container">
+      {isModalOpen && (
+        <Modal
+          onClose={() => setIsModalOpen(false)}
+          expenses={expenses}
+          setExpenses={setExpenses}
+        />
+      )}
       <Sidebar />
-      <Content expenses={expenses} />
+      <Content props={props} />
     </div>
   );
 }
