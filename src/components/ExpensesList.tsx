@@ -1,30 +1,27 @@
 import type { ReactElement } from "react";
 import type { Expense } from "../core/types";
-import { formatMoney } from "../utils/utils";
+import Item from "./Item";
+import type React from "react";
 
 export default function ExpensesList({
   expenses,
+  setIsEditModalOpen,
+  setSelectedItem,
 }: {
   expenses: Expense[];
+  setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setSelectedItem: React.Dispatch<React.SetStateAction<string>>;
 }): ReactElement {
   return (
     <div className="expenses-container">
       <ul className="expenses-list">
         {expenses.map((exp) => (
-          <li key={exp.id}>
-            <div className="expense-left">
-              <div>
-                <p className="expense name">{exp.name}</p>
-                <p className="expense category">{exp.category}</p>
-              </div>
-              <p className="expense date">
-                {exp.date.toLocaleDateString("fr-MA")}
-              </p>
-            </div>
-            <div className="expense-right">
-              <p>{formatMoney(exp.amount)}</p>
-            </div>
-          </li>
+          <Item
+            key={exp.id}
+            expense={exp}
+            setIsEditModalOpen={setIsEditModalOpen}
+            setSelectedItem={setSelectedItem}
+          />
         ))}
       </ul>
     </div>

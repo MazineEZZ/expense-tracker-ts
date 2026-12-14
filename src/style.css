@@ -191,6 +191,50 @@ button {
   color: #1c1f2a;
 }
 
+.edit-item,
+.delete-item {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.edit-item {
+  color: #5b5bf0;
+  background: #edecff;
+}
+
+.edit-item:hover {
+  color: #fff;
+  background: #5b5bf0;
+}
+
+.delete-item {
+  color: #d74444;
+  background: #fff0f0;
+}
+
+.delete-item:hover {
+  color: #fff;
+  background: #d74444;
+}
+
+.edit-item:active,
+.delete-item:active {
+  transform: scale(0.94);
+}
+
+.edit-item:focus-visible,
+.delete-item:focus-visible {
+  outline: 3px solid rgb(91 91 240 / 35%);
+  outline-offset: 2px;
+}
+
 /* ---------- Modal ---------- */
 #modal {
   position: fixed;

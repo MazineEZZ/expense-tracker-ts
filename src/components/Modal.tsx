@@ -1,5 +1,4 @@
-import { addExpense, createExpense } from "../core/expenses";
-import { CATEGORIES, isCategory, type Expense } from "../core/types";
+import { CATEGORIES } from "../core/types";
 import { capitalize } from "../utils/utils";
 import { useState } from "react";
 
@@ -11,59 +10,37 @@ function CategoriesList() {
   ));
 }
 
-function checkSubmission(
-  name: string,
-  amount: string,
-  category: string,
-  date: string,
-  expenses: Expense[],
-  setExpenses: React.Dispatch<React.SetStateAction<Expense[]>>,
-  closeModal: () => void,
-) {
-  if (
-    name.trim() === "" ||
-    amount === "" ||
-    Number.isNaN(+amount) ||
-    +amount <= 0 ||
-    !isCategory(category)
-  ) {
-    alert("There is an error! Recheck the modal's fields");
-    return;
-  }
-
-  setExpenses(
-    addExpense(
-      expenses,
-      createExpense(
-        name,
-        +amount,
-        category,
-        date === "" ? new Date() : new Date(date),
-      ),
-    ),
-  );
-  closeModal();
-}
-
-export default function Modal({
+export default function ExpenseModal({
   onClose,
-  expenses,
-  setExpenses,
+  expense,
+  submitExpense,
+  type,
 }: {
   onClose: () => void;
-  expenses: Expense[];
-  setExpenses: React.Dispatch<React.SetStateAction<Expense[]>>;
+  expense: {
+    name: string;
+    amount: string;
+    category: string;
+    date: string;
+  };
+  submitExpense: (
+    name: string,
+    amount: string,
+    category: string,
+    date: string,
+  ) => void;
+  type: "add" | "edit";
 }) {
-  const [name, setName] = useState("");
-  const [amount, setAmount] = useState("");
-  const [category, setCategory] = useState("");
-  const [date, setDate] = useState("");
+  const [name, setName] = useState(expense.name);
+  const [amount, setAmount] = useState(String(expense.amount));
+  const [category, setCategory] = useState(String(expense.category));
+  const [date, setDate] = useState(expense.date);
 
   return (
     <div id="modal">
       <div className="modal-card">
         <div className="modal-header">
-          <h2>Add Expense</h2>
+          <h2>{`${capitalize(type)} Expense`}</h2>
           <button onClick={onClose} id="close-modal" aria-label="Close">
             &times;
           </button>
@@ -116,17 +93,7 @@ export default function Modal({
           <button
             id="modal-submit"
             type="button"
-            onClick={() =>
-              checkSubmission(
-                name,
-                amount,
-                category,
-                date,
-                expenses,
-                setExpenses,
-                onClose,
-              )
-            }
+            onClick={() => submitExpense(name, amount, category, date)}
           >
             Submit
           </button>

@@ -4,7 +4,9 @@ import Sidebar from "./components/Sidebar";
 import Content from "./components/Content";
 import "./style.css";
 import type { CompProps } from "./components/comp-types";
-import Modal from "./components/Modal";
+import AddModal from "./components/AddModal";
+import EditModal from "./components/EditModal";
+import { getExpense } from "./core/expenses";
 
 const sample: Expense[] = [
   {
@@ -32,19 +34,33 @@ const sample: Expense[] = [
 
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>(sample);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState("");
   const props: CompProps = {
     expenses,
     setExpenses,
-    isModalOpen,
-    setIsModalOpen,
+    isAddModalOpen,
+    setIsAddModalOpen,
+    isEditModalOpen,
+    setIsEditModalOpen,
+    selectedItem,
+    setSelectedItem,
   };
 
   return (
     <div id="app-container">
-      {isModalOpen && (
-        <Modal
-          onClose={() => setIsModalOpen(false)}
+      {isAddModalOpen && (
+        <AddModal
+          onClose={() => setIsAddModalOpen(false)}
+          expenses={expenses}
+          setExpenses={setExpenses}
+        />
+      )}
+      {isEditModalOpen && (
+        <EditModal
+          onClose={() => setIsEditModalOpen(false)}
+          expense={getExpense(expenses, selectedItem) as Expense}
           expenses={expenses}
           setExpenses={setExpenses}
         />

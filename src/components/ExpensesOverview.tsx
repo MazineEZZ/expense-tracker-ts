@@ -8,7 +8,7 @@ export default function ExpensesOverview({ props }: { props: CompProps }) {
       <button
         id="open-modal"
         className="add-expense"
-        onClick={() => props.setIsModalOpen(true)}
+        onClick={() => props.setIsAddModalOpen(true)}
       >
         Add Expense
       </button>

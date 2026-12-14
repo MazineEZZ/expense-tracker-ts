@@ -22,6 +22,10 @@ function deleteExpense(expenses: Expense[], id: string): Expense[] {
   return [...expenses].filter((exp) => exp.id !== id);
 }
 
+function getExpense(expenses: Expense[], id: string): Expense | undefined {
+  return [...expenses].find((exp) => exp.id === id);
+}
+
 function editExpense(
   expenses: Expense[],
   id: string,
@@ -58,4 +62,5 @@ export {
   deleteExpense,
   editExpense,
   sortExpenses,
+  getExpense,
 };

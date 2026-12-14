@@ -6,7 +6,11 @@ export default function Content({ props }: { props: CompProps }) {
   return (
     <div className="content">
       <ExpensesOverview props={props} />
-      <ExpensesList expenses={props.expenses} />
+      <ExpensesList
+        expenses={props.expenses}
+        setIsEditModalOpen={props.setIsEditModalOpen}
+        setSelectedItem={props.setSelectedItem}
+      />
     </div>
   );
 }
