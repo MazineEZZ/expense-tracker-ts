@@ -48,7 +48,7 @@ export default function EditModal({
         name: expense.name,
         amount: String(expense.amount),
         category: expense.category,
-        date: String(expense.date),
+        date: expense.date.toLocaleDateString("en-CA"),
       }}
       type="edit"
     />

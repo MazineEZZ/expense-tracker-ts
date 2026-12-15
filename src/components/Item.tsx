@@ -4,10 +4,12 @@ import { formatMoney } from "../utils/utils";
 
 export default function Item({
   expense,
+  delExpense,
   setIsEditModalOpen,
   setSelectedItem,
 }: {
   expense: Expense;
+  delExpense: (id: string) => void;
   setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setSelectedItem: React.Dispatch<React.SetStateAction<string>>;
 }) {
@@ -34,7 +36,7 @@ export default function Item({
       >
         ✎
       </button>
-      <button className="delete-item" data-id={expense.id}>
+      <button className="delete-item" onClick={() => delExpense(expense.id)}>
         ✕
       </button>
     </li>

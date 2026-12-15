@@ -8,6 +8,7 @@ export default function Content({ props }: { props: CompProps }) {
       <ExpensesOverview props={props} />
       <ExpensesList
         expenses={props.expenses}
+        setExpenses={props.setExpenses}
         setIsEditModalOpen={props.setIsEditModalOpen}
         setSelectedItem={props.setSelectedItem}
       />
