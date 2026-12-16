@@ -1,5 +1,5 @@
 import type { Expense } from "./core/types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Content from "./components/Content";
 import "./style.css";
@@ -7,36 +7,16 @@ import type { CompProps } from "./components/comp-types";
 import AddModal from "./components/AddModal";
 import EditModal from "./components/EditModal";
 import { getExpense } from "./core/expenses";
-
-const sample: Expense[] = [
-  {
-    id: "1",
-    name: "Lunch",
-    amount: 5,
-    category: "food",
-    date: new Date("2026-12-01"),
-  },
-  {
-    id: "2",
-    name: "Taxi",
-    amount: 30,
-    category: "transport",
-    date: new Date("2026-12-03"),
-  },
-  {
-    id: "3",
-    name: "Rent",
-    amount: 100,
-    category: "housing",
-    date: new Date("2026-12-02"),
-  },
-];
+import { loadExpenses, saveExpenses } from "./storage/storage";
 
 export default function App() {
-  const [expenses, setExpenses] = useState<Expense[]>(sample);
+  const loadedExpenses = loadExpenses();
+  const [expenses, setExpenses] = useState<Expense[]>(loadedExpenses);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState("");
+
+  useEffect(() => saveExpenses(expenses), [expenses]);
   const props: CompProps = {
     expenses,
     setExpenses,

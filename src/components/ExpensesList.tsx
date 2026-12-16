@@ -15,7 +15,9 @@ export default function ExpensesList({
   setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setSelectedItem: React.Dispatch<React.SetStateAction<string>>;
 }): ReactElement {
-  const delExpense = (id: string) => setExpenses(deleteExpense(expenses, id));
+  const delExpense = (id: string) => {
+    setExpenses(() => deleteExpense(expenses, id));
+  };
   return (
     <div className="expenses-container">
       <ul className="expenses-list">
