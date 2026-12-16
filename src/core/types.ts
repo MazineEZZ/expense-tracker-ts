@@ -19,6 +19,15 @@ type Expense = {
   date: Date;
 };
 
-type SortOption = "highToLow" | "lowToHigh" | "newToOld" | "oldToNew";
+const SORTOPTIONS = ["highToLow", "lowToHigh", "newToOld", "oldToNew"] as const;
 
-export { CATEGORIES, type Category, type Expense, type SortOption, isCategory };
+type SortOption = (typeof SORTOPTIONS)[number];
+
+export {
+  CATEGORIES,
+  SORTOPTIONS,
+  type Category,
+  type Expense,
+  type SortOption,
+  isCategory,
+};
